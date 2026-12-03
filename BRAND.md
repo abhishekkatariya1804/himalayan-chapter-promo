@@ -119,3 +119,19 @@ Travellers, backpackers, digital nomads, yoga and spiritual seekers, local youth
 
 ## Reference
 Instagram screenshots supplied by the owner are in `brand/instagram_reference/`.
+
+## Website: nostalgiaco.in (read December 2026, before its public launch)
+- Pages: Café (home), Menu, Events, Retreats, Stay, Volunteer, Visit. A "Reserve a table" button opens WhatsApp at +91 83075 70870. There's a story wall, where guests send notes via WhatsApp.
+- Look: Fraunces serif headlines in two tones (forest #284638 and terracotta #A44F35), Nunito Sans body text, a cream #F7F3E9 background and gold #F2C94C buttons. Fonts are in `fonts/`.
+- Key lines:
+  - "One taste. A thousand memories."
+  - "Nostalgia, served at the table"
+  - "A familiar flavour. A story of your own."
+  - "Come hungry. Leave with a story."
+  - "Old flavours, new stories."
+  - "Made for slow mornings, second helpings & one more story."
+- Food: nostalgic specials ("ask when it's on") include bajra roti & churma, makki di roti and wheat churma. There are also Israeli, Indian, continental and vegan breakfasts and wholesome bowls. The menu lists 127 dishes with prices.
+- Stay: rooms at Nostalgia Co. from ₹2,500+/night, with AC, Wi-Fi, attached bathroom, geyser, TV and rooftop live music.
+- Retreats: "Rajas" (Sanskrit for energy in motion) runs every weekend, 3 days and 2 nights, from ₹8,999 per person.
+- Hours: not published. The site says "Ask us for today's timings. Opening times can change by season and event."
+- Phone screenshots of every page: `assets/website/` (refresh them with `node scripts/capture_site.js`).
