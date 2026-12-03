@@ -1,0 +1,93 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Open Mic Poster</title>
+<link rel="stylesheet" href="../fonts.css">
+<style>
+:root{--night:#0b1026;--night2:#16204a;--forest:#0d3320;--gold:#c99a3e;--gold2:#e6c37a;--cream:#f4ecd8;--lamp:#f2a93b;--mist:#8fa3b5}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000}
+#p{position:relative;overflow:hidden;color:var(--cream);font-family:'Cormorant Garamond',serif;
+ background:radial-gradient(80% 45% at 75% 12%,#2a3b7a 0%,transparent 60%),linear-gradient(180deg,#0a0f2a 0%,#141d47 45%,#1b2a4f 70%,#0c1a17 100%)}
+.abs{position:absolute;left:0;top:0}
+.content{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.logo{filter:drop-shadow(0 calc(var(--u)*.8) calc(var(--u)*2.2) rgba(0,0,0,.6))}
+.kick{font-family:'Josefin Sans',sans-serif;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--gold2);padding-left:.32em}
+.title{font-family:'Kaushan Script',cursive;line-height:.95;white-space:nowrap;
+ background:linear-gradient(180deg,#fff3cf 0%,#f6d27a 40%,#e0a03a 75%,#c47a22 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 0 calc(var(--u)*1.6) rgba(242,169,59,.55)) drop-shadow(0 calc(var(--u)*.4) 0 rgba(0,0,0,.5));padding:0 .15em}
+.sub{font-family:'Josefin Sans',sans-serif;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--cream)}
+.sub i{color:var(--lamp);font-style:normal;padding:0 .5em}
+.arch{position:relative;border-radius:50% 50% 0 0/38% 38% 0 0;overflow:hidden;border:calc(var(--u)*.45) solid var(--gold);
+ box-shadow:0 0 0 calc(var(--u)*.9) rgba(11,16,38,.9),0 0 0 calc(var(--u)*1.1) rgba(201,154,62,.6),0 0 calc(var(--u)*6) rgba(242,169,59,.35)}
+.arch img{width:100%;height:100%;object-fit:cover;display:block}
+.arch:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,12,30,.85) 100%)}
+.host{position:relative;z-index:2}
+.host .by{font-family:'Josefin Sans',sans-serif;font-weight:600;letter-spacing:.35em;text-transform:uppercase;color:var(--gold2)}
+.host .nm{font-family:'Yellowtail',cursive;color:#fff;line-height:1;text-shadow:0 0 calc(var(--u)*1.5) rgba(242,169,59,.6),0 calc(var(--u)*.3) calc(var(--u)*.6) rgba(0,0,0,.8)}
+.info{display:flex;align-items:stretch;justify-content:center;gap:0;border:calc(var(--u)*.25) solid var(--gold);background:rgba(8,12,32,.72)}
+.info>div{padding:calc(var(--u)*1.6) calc(var(--u)*3);display:flex;flex-direction:column;justify-content:center;align-items:center}
+.info>div+div{border-left:calc(var(--u)*.2) solid rgba(201,154,62,.7)}
+.info .s{font-family:'Josefin Sans',sans-serif;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2)}
+.info .b{font-family:'Cinzel',serif;font-weight:700;color:var(--cream);line-height:1.05;white-space:nowrap}
+.don{display:inline-block;background:linear-gradient(180deg,#f6c25a,#d98d24);color:#1a1206;font-family:'Josefin Sans',sans-serif;font-weight:600;letter-spacing:.2em;text-transform:uppercase;padding:calc(var(--u)*1.1) calc(var(--u)*3.2) calc(var(--u)*.8);box-shadow:0 0 calc(var(--u)*3) rgba(242,169,59,.45)}
+.foot{font-family:'Josefin Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#d9d3c2;line-height:1.75}
+.foot b{color:var(--gold2);font-weight:600}
+.sign{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold2)}
+</style></head><body>
+<div id="p"></div>
+<script>
+const q=new URLSearchParams(location.search);
+const W=+q.get('w')||1080,H=+q.get('h')||1350,tall=H/W>1.6;
+const p=document.getElementById('p');p.style.width=W+'px';p.style.height=H+'px';p.style.setProperty('--u',W/100+'px');
+const u=W/100;
+let s=3;const r=()=>(s=s*16807%2147483647)/2147483647;
+let stars='';for(let i=0;i<170;i++){stars+=`<circle cx="${r()*W}" cy="${r()*H*.6}" r="${(r()*1.6+.4)*u/10*1.4}" fill="#fff" opacity="${(r()*.6+.2).toFixed(2)}"/>`}
+// moon
+const mx=W*.84,my=H*(tall?.1:.12),mr=u*6.5;
+const moon=`<defs><radialGradient id="mg"><stop offset="0" stop-color="#fff6dc" stop-opacity=".55"/><stop offset="1" stop-color="#fff6dc" stop-opacity="0"/></radialGradient>
+<radialGradient id="mf" cx=".4" cy=".4"><stop offset="0" stop-color="#fffbea"/><stop offset="1" stop-color="#d9d2bb"/></radialGradient></defs>
+<circle cx="${mx}" cy="${my}" r="${mr*3.2}" fill="url(#mg)"/><circle cx="${mx}" cy="${my}" r="${mr}" fill="url(#mf)"/>
+<circle cx="${mx-mr*.3}" cy="${my-mr*.2}" r="${mr*.18}" fill="#cfc6ab" opacity=".6"/><circle cx="${mx+mr*.25}" cy="${my+mr*.3}" r="${mr*.12}" fill="#cfc6ab" opacity=".5"/>`;
+// mountains
+const bh=H*(tall?.34:.36);const B=H;
+const ridge=(pts,fill,op)=>`<path d="M0 ${B} ${pts.map(([x,y])=>`L${x*W} ${B-y*bh}`).join(' ')} L${W} ${B}Z" fill="${fill}" opacity="${op}"/>`;
+const mtn=ridge([[0,.62],[.08,.7],[.18,.95],[.27,.74],[.36,.86],[.47,1],[.58,.78],[.68,.9],[.8,.7],[.9,.82],[1,.66]],'#3a4f86',.55)
+ +ridge([[0,.5],[.12,.62],[.22,.5],[.33,.66],[.44,.52],[.56,.6],[.7,.46],[.82,.6],[.93,.5],[1,.56]],'#1d2d55',.95)
+ +`<path d="M${.47*W} ${B-bh} L${.505*W} ${B-bh*.9} L${.49*W} ${B-bh*.91} L${.475*W} ${B-bh*.87} L${.455*W} ${B-bh*.93}Z" fill="#e9eefb" opacity=".7"/>`
+ +ridge([[0,.3],[.15,.38],[.3,.28],[.45,.36],[.6,.26],[.75,.34],[.9,.27],[1,.32]],'#0d1d22',1);
+// pines
+let pines='';for(let i=0;i<34;i++){const x=i/33*W+(r()-.5)*u*2,h=bh*(.18+r()*.16);pines+=`<path d="M${x} ${B-bh*.2-h} L${x+h*.18} ${B-bh*.2-h*.55} L${x+h*.1} ${B-bh*.2-h*.55} L${x+h*.26} ${B-bh*.2-h*.1} L${x-h*.26} ${B-bh*.2-h*.1} L${x-h*.1} ${B-bh*.2-h*.55} L${x-h*.18} ${B-bh*.2-h*.55}Z" fill="#071512"/>`}
+pines+=`<rect x="0" y="${B-bh*.21}" width="${W}" height="${bh*.21}" fill="#071512"/>`;
+// string lights (two swags)
+let lights='';const swag=(x0,y0,x1,y1,sag,n)=>{let d=`M${x0} ${y0} Q${(x0+x1)/2} ${(y0+y1)/2+sag} ${x1} ${y1}`;let b='';for(let i=1;i<n;i++){const t=i/n,x=(1-t)**2*x0+2*(1-t)*t*(x0+x1)/2+t*t*x1,y=(1-t)**2*y0+2*(1-t)*t*((y0+y1)/2+sag)+t*t*y1;
+ b+=`<circle cx="${x}" cy="${y+u*1.1}" r="${u*1.6}" fill="url(#bg)"/><circle cx="${x}" cy="${y+u*1.1}" r="${u*.55}" fill="#ffd98a"/><rect x="${x-u*.25}" y="${y}" width="${u*.5}" height="${u*.6}" fill="#2a2a2a"/>`}
+ lights+=`<path d="${d}" stroke="#1b1b1b" stroke-width="${u*.18}" fill="none"/>${b}`};
+swag(-u*2,u*1,W*.5,u*1.5,u*7,7);swag(W*.5,u*1.5,W+u*2,u*1,u*7,7);
+const bulbDef=`<defs><radialGradient id="bg"><stop offset="0" stop-color="#ffcf6e" stop-opacity=".85"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs>`;
+// glow behind arch
+const glow=`<defs><radialGradient id="gl"><stop offset="0" stop-color="#f2a93b" stop-opacity=".22"/><stop offset="1" stop-color="#f2a93b" stop-opacity="0"/></radialGradient></defs><ellipse cx="${W/2}" cy="${H*(tall?.5:.52)}" rx="${W*.55}" ry="${H*.3}" fill="url(#gl)"/>`;
+
+const L=tall?{logo:32,top:8,title:22.5,sub:2.5,archW:66,archH:82,nm:11.5,info:5.6,s:2.2,don:2.7,foot:2.25,gap:3.4}
+            :{logo:19,top:4.6,title:19.5,sub:2.1,archW:40,archH:44,nm:9.2,info:4.4,s:1.85,don:2.2,foot:1.9,gap:1.3};
+p.innerHTML=`<svg class="abs" width="${W}" height="${H}">${bulbDef}${stars}${moon}${glow}${mtn}${pines}${lights}</svg>
+<div class="content" style="padding-top:calc(var(--u)*${L.top})">
+ <img class="logo" src="../brand/logo_master.png" style="width:calc(var(--u)*${L.logo})">
+ <div class="kick" style="font-size:calc(var(--u)*${L.s});margin-top:calc(var(--u)*${L.gap})">The Himalayan Chapter presents</div>
+ <div class="title" style="font-size:calc(var(--u)*${L.title});margin-top:calc(var(--u)*${tall?1:.2})">Open Mic</div>
+ <div class="sub" style="font-size:calc(var(--u)*${L.sub});margin-top:calc(var(--u)*${L.gap*.6})">Music<i>✦</i>Poetry<i>✦</i>Stories<i>✦</i>And More</div>
+ <div class="arch" style="width:calc(var(--u)*${L.archW});height:calc(var(--u)*${L.archH});margin-top:calc(var(--u)*${L.gap*1.6})"><img src="../assets/harshit/h5.jpg" style="object-position:50% 30%"></div>
+ <div class="host" style="margin-top:calc(var(--u)*-${L.nm*1.05})">
+   <div class="by" style="font-size:calc(var(--u)*${L.s})">Hosted by</div>
+   <div class="nm" style="font-size:calc(var(--u)*${L.nm})">Harshit Dobriyal</div>
+ </div>
+ <div class="info" style="margin-top:calc(var(--u)*${L.gap*1.1})">
+   <div><span class="s" style="font-size:calc(var(--u)*${L.s})">Thursday</span><span class="b" style="font-size:calc(var(--u)*${L.info})">03 Dec</span></div>
+   <div><span class="s" style="font-size:calc(var(--u)*${L.s})">Starts</span><span class="b" style="font-size:calc(var(--u)*${L.info})">5:30 PM</span><span class="s" style="font-size:calc(var(--u)*${L.s*.8})">onwards</span></div>
+ </div>
+ <div class="don" style="font-size:calc(var(--u)*${L.don});margin-top:calc(var(--u)*${L.gap*1.2});margin-bottom:calc(var(--u)*${tall?4:2})">Donation based · All voices welcome</div>
+ <div style="flex:1"></div>
+ <div class="foot" style="font-size:calc(var(--u)*${L.foot});padding-bottom:calc(var(--u)*${tall?5:2.6})">
+   <b>Bookings: +91 83075 70870</b> &nbsp;·&nbsp; @thehimalayanchapter_tapovan<br>Balaknath Road, Upper Tapovan, Rishikesh
+   <div class="sign" style="font-size:calc(var(--u)*${L.foot*1.35});letter-spacing:0;text-transform:none;margin-top:calc(var(--u)*.4)">More Than a Place. A Chapter.</div>
+ </div>
+</div>`;
+</script></body></html>

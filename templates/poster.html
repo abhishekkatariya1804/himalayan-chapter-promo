@@ -1,0 +1,94 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>Himalayan Chapter Poster</title>
+<link rel="stylesheet" href="../fonts.css">
+<script src="../events.js"></script>
+<style>
+:root{--green:#0d3320;--green2:#164a2f;--deep:#081f13;--gold:#c99a3e;--gold2:#e6c37a;--cream:#f4ecd8;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--deep)}
+#p{position:relative;overflow:hidden;color:var(--cream);font-family:'Cormorant Garamond',serif;
+  background:radial-gradient(120% 70% at 50% 0%,#1c5a39 0%,var(--green) 45%,var(--deep) 100%)}
+.frame{position:absolute;inset:calc(var(--u)*2.6);border:calc(var(--u)*.35) solid var(--gold);pointer-events:none}
+.frame:after{content:"";position:absolute;inset:calc(var(--u)*.9);border:calc(var(--u)*.12) solid rgba(201,154,62,.6)}
+.corner{position:absolute;width:calc(var(--u)*5);height:calc(var(--u)*5);color:var(--gold)}
+.mtn{position:absolute;left:0;right:0;bottom:0;width:100%}
+.snow{position:absolute;inset:0}
+.content{position:absolute;inset:calc(var(--u)*6) calc(var(--u)*8);display:flex;flex-direction:column;align-items:center;text-align:center}
+.logo{width:calc(var(--u)*var(--logo));filter:drop-shadow(0 calc(var(--u)*.8) calc(var(--u)*2) rgba(0,0,0,.45))}
+.kicker{font-family:'Josefin Sans',sans-serif;font-weight:600;letter-spacing:.35em;text-transform:uppercase;color:var(--gold2);font-size:calc(var(--u)*2.1)}
+.h1{font-family:'Cinzel',serif;font-weight:900;color:var(--gold2);line-height:1;letter-spacing:.02em;
+  background:linear-gradient(180deg,#f3d995,#c99a3e 60%,#a87a2a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rule{display:flex;align-items:center;gap:calc(var(--u)*1.5);color:var(--gold);width:70%}
+.rule:before,.rule:after{content:"";flex:1;height:calc(var(--u)*.18);background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.ev{display:flex;align-items:center;gap:calc(var(--u)*3.2);width:100%;text-align:left;padding:calc(var(--u)*2.1*var(--s,1)) 0;border-bottom:calc(var(--u)*.12) solid rgba(201,154,62,.35)}
+.ev:last-child{border-bottom:none}
+.date{flex:none;width:calc(var(--u)*12.5*var(--s,1));height:calc(var(--u)*13*var(--s,1));border:calc(var(--u)*.3) solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(8,31,19,.55)}
+.date b{font-family:'Cinzel',serif;font-weight:700;font-size:calc(var(--u)*5.6*var(--s,1));line-height:1;color:var(--cream)}
+.date span{font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:calc(var(--u)*1.9);letter-spacing:.25em;color:var(--gold2);margin-top:calc(var(--u)*.5);padding-left:.25em}
+.ev h3{font-family:'Cinzel',serif;font-weight:700;font-size:calc(var(--u)*4.3*var(--s,1));color:var(--cream);line-height:1.05}
+.ev p{font-style:italic;font-size:calc(var(--u)*3.2*var(--s,1));color:#e3d8bd;line-height:1.15;margin-top:calc(var(--u)*.5)}
+.ev .meta{font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:calc(var(--u)*1.9);letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);margin-top:calc(var(--u)*.9)}
+.foot{font-family:'Josefin Sans',sans-serif;font-size:calc(var(--u)*1.9);letter-spacing:.14em;text-transform:uppercase;color:#d9cdb0;line-height:1.7}
+.foot b{color:var(--gold2);font-weight:600}
+.ph{outline:calc(var(--u)*.2) dashed rgba(255,120,90,.0)} /* set alpha >0 to highlight placeholders */
+.badge{display:inline-block;border:calc(var(--u)*.25) solid var(--gold);padding:calc(var(--u)*1) calc(var(--u)*3);font-family:'Josefin Sans',sans-serif;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--gold2)}
+.bigdate{font-family:'Cinzel',serif;font-weight:900;color:var(--cream);line-height:.9}
+</style></head>
+<body>
+<div id="p"></div>
+<script>
+const q=new URLSearchParams(location.search);
+const W=+q.get('w')||1080, H=+q.get('h')||1350, mode=q.get('mode')||'lineup', idx=+q.get('i')||0;
+const p=document.getElementById('p');
+p.style.width=W+'px';p.style.height=H+'px';p.style.setProperty('--u',(W/100)+'px');
+const ratio=H/W; // 1.25 IG, 1.414 A-series, 1.78 story
+const C=window.CAFE,E=window.EVENTS;
+
+// snow / stars (seeded)
+let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+let dots='';for(let i=0;i<140;i++){const x=rnd()*W,y=rnd()*H*.8,r=rnd()*W*.0022+.6,o=rnd()*.5+.15;dots+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#f4ecd8" opacity="${o}"/>`}
+
+const mtn=`<svg class="mtn" viewBox="0 0 1000 420" preserveAspectRatio="none" style="height:${(ratio>1.6?.2:.2)*H}px">
+<path d="M0 260 L90 180 L150 220 L260 90 L330 170 L400 120 L520 20 L610 140 L680 100 L780 200 L860 140 L1000 230 L1000 420 L0 420Z" fill="#1f5a3a" opacity=".35"/>
+<path d="M0 320 L120 240 L200 290 L300 210 L420 300 L540 220 L640 290 L760 230 L880 300 L1000 260 L1000 420 L0 420Z" fill="#103d26"/>
+${Array.from({length:26},(_,i)=>{const x=i*40+((i*37)%23),h=60+((i*53)%50),b=420;return `<path d="M${x} ${b-h} L${x+16} ${b-h*.55} L${x+9} ${b-h*.55} L${x+22} ${b-h*.2} L${x-22} ${b-h*.2} L${x-9} ${b-h*.55} L${x-16} ${b-h*.55}Z M${x-3} ${b-h*.2} h6 v${h*.2} h-6Z" fill="#06180e"/>`}).join('')}
+<rect y="400" width="1000" height="20" fill="#06180e"/></svg>`;
+
+const corner=(t)=>`<svg class="corner" style="${t}" viewBox="0 0 50 50"><path d="M2 2 H22 M2 2 V22 M8 8 H18 M8 8 V18" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="8" cy="8" r="2.5" fill="currentColor"/></svg>`;
+const deco=`<div class="frame"></div>
+${corner('left:calc(var(--u)*4.2);top:calc(var(--u)*4.2)')}${corner('right:calc(var(--u)*4.2);top:calc(var(--u)*4.2);transform:scaleX(-1)')}
+${corner('left:calc(var(--u)*4.2);bottom:calc(var(--u)*4.2);transform:scaleY(-1)')}${corner('right:calc(var(--u)*4.2);bottom:calc(var(--u)*4.2);transform:scale(-1,-1)')}`;
+const star=`<svg viewBox="0 0 20 20" style="width:calc(var(--u)*2.2)"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8Z" fill="currentColor"/></svg>`;
+const foot=`<div class="foot"><span class="ph">${C.address}</span><br><b class="ph">${C.handle}</b> &nbsp;·&nbsp; <span class="ph">${C.contact}</span></div>`;
+
+let body='';
+if(mode==='lineup'){
+  const tall=ratio>1.6, a4=ratio>1.35&&!tall;
+  const logo=tall?44:a4?27:21;
+  body=`<img class="logo" src="../brand/logo_master.png" style="--logo:${logo}">
+  <div class="kicker" style="margin-top:calc(var(--u)*${tall?4:2.2})">Upcoming at the Chapter</div>
+  <div class="h1" style="font-size:calc(var(--u)*${tall?11:a4?9:8});margin-top:calc(var(--u)*.6)">${C.month} Events</div>
+  <div class="rule" style="margin:calc(var(--u)*${tall?2.6:1.4}) 0 calc(var(--u)*${tall?1.5:.4})">${star}</div>
+  <div style="width:100%;--s:${tall?1:a4?.92:.86}">${E.map(e=>`<div class="ev" style="${tall?'padding:calc(var(--u)*3) 0':''}">
+     <div class="date"><b>${e.day}</b><span>${e.mon}</span></div>
+     <div><h3>${e.title}</h3><p>${e.sub}</p><div class="meta">${e.dow} · ${e.time} · ${e.note}</div></div></div>`).join('')}</div>
+  <div style="flex:1"></div>${foot}`;
+} else {
+  const e=E[idx], tall=ratio>1.6;
+  body=`<img class="logo" src="../brand/logo_master.png" style="--logo:${tall?50:34}">
+  <div class="kicker" style="margin-top:calc(var(--u)*${tall?7:3})">You're invited</div>
+  <div class="h1" style="font-size:calc(var(--u)*${tall?13:11});margin-top:calc(var(--u)*2);line-height:1.02">${e.title}</div>
+  <p style="font-style:italic;font-size:calc(var(--u)*${tall?5:4.2});margin-top:calc(var(--u)*2.4);color:#e8dec5;line-height:1.15">${e.sub}</p>
+  <div class="rule" style="margin:calc(var(--u)*${tall?5:3}) 0">${star}</div>
+  <div style="display:flex;align-items:center;gap:calc(var(--u)*4)">
+    <div style="text-align:right"><div class="kicker" style="font-size:calc(var(--u)*2.6)">${e.dow}</div><div class="kicker" style="font-size:calc(var(--u)*2.6);color:var(--cream);margin-top:calc(var(--u)*1)">${e.time}</div></div>
+    <div style="width:calc(var(--u)*.25);height:calc(var(--u)*15);background:var(--gold)"></div>
+    <div style="text-align:left"><div class="bigdate" style="font-size:calc(var(--u)*13)">${e.day}</div><div class="kicker" style="font-size:calc(var(--u)*2.6)">${e.mon} ${C.year}</div></div>
+  </div>
+  <div class="badge" style="margin-top:calc(var(--u)*${tall?6:3.6});font-size:calc(var(--u)*2.3)">${e.note}</div>
+  <div style="flex:1"></div>${foot}`;
+}
+p.innerHTML=`<svg class="snow" width="${W}" height="${H}">${dots}</svg>${mtn}${deco}<div class="content">${body}</div>`;
+</script>
+</body></html>

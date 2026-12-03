@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Open Mic Poster v2</title>
+<link rel="stylesheet" href="../fonts.css">
+<style>
+:root{--sky:#8fd3ff;--sky2:#cfeeff;--cream:#f4ecd8;--lamp:#f2a93b;--ink:#06101f}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000}
+#p{position:relative;overflow:hidden;color:#fff;font-family:'Josefin Sans',sans-serif;background:linear-gradient(180deg,#070d24 0%,#0e1a3d 30%,#101b33 100%)}
+.abs{position:absolute}
+.photo{position:absolute;left:0;width:100%;object-fit:cover;
+ -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 22%,#000 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 22%,#000 100%)}
+.shade{position:absolute;left:0;right:0;bottom:0}
+.logo{position:absolute;left:50%;transform:translateX(-50%);filter:drop-shadow(0 6px 18px rgba(0,0,0,.6))}
+.list{position:absolute;text-align:left;font-weight:600;letter-spacing:.14em;line-height:1.55;color:#e8f2ff}
+.list:after{content:"";display:block;width:2.2em;height:.18em;background:var(--sky);margin-top:.5em}
+.side{position:absolute;font-family:'Caveat',cursive;font-weight:700;color:#fff;line-height:1.02;transform:rotate(-8deg);text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.side span{color:var(--sky)}
+.title{position:absolute;left:0;right:0;text-align:center;font-family:'Permanent Marker',cursive;line-height:.9;white-space:nowrap;transform:rotate(-3deg)}
+.title b{font-weight:400;background:linear-gradient(180deg,#ffffff 30%,#9fdcff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35)) drop-shadow(0 0 20px rgba(143,211,255,.35))}
+.tag{position:absolute;left:0;right:0;text-align:center;font-family:'Caveat',cursive;font-weight:700;color:var(--sky);text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.tag i{font-style:normal;color:#fff;padding:0 .35em}
+.swash{position:absolute}
+.host{position:absolute}
+.host .by{font-weight:600;letter-spacing:.24em;color:#fff;text-transform:uppercase}
+.host .nm{font-family:'Yellowtail',cursive;color:#fff;line-height:1;text-shadow:0 3px 10px rgba(0,0,0,.7)}
+.bar{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;white-space:nowrap}
+.bar .cell{display:flex;align-items:center}
+.bar svg{flex:none}
+.bar .t1{font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff;line-height:1.15}
+.bar .t2{font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--sky);line-height:1.15}
+.bar .div{background:rgba(255,255,255,.55)}
+.pill{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);background:linear-gradient(180deg,#d6f1ff,#8fd3ff);box-shadow:0 0 24px rgba(143,211,255,.45)}
+.loc{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;white-space:nowrap;border-top:2px solid rgba(143,211,255,.6);border-bottom:2px solid rgba(143,211,255,.6)}
+.loc b{font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.loc span{letter-spacing:.06em;text-transform:uppercase;color:#d6e6f5}
+.sign{position:absolute;left:0;right:0;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;color:#fff;letter-spacing:.04em}
+</style></head><body>
+<div id="p"></div>
+<script>
+{
+const q=new URLSearchParams(location.search);
+const W=+q.get('w')||1080,H=+q.get('h')||1620;const u=W/100;const R=H/W;
+const p=document.getElementById('p');p.style.width=W+'px';p.style.height=H+'px';
+// layout per format (values in u = 1% of width, y in px from top as fraction of H)
+const F=R>1.7?'story':R>1.4?'tall':'post';
+const C={
+ story:{logo:30,logoTop:.035,title:16,tag:5.6,host:{x:6,nm:10.5,by:2.4},barS:1,list:{x:73,y:.04,s:2.25},side:{s:5.4},mtn:.065,gapT:3},
+ tall:{logo:26,logoTop:.03,title:15.5,tag:5.2,host:{x:6,nm:10,by:2.3},barS:.95,list:{x:74,y:.035,s:2.1},side:{s:5},mtn:.065,gapT:2},
+ post:{logo:19,logoTop:.022,title:13.5,tag:4.4,host:{x:5,nm:8.4,by:2},barS:.85,list:{x:76,y:.03,s:1.9},side:{s:4.2},mtn:.06,gapT:1}
+}[F];
+const bs=C.barS;
+// stack from bottom
+const fh=H*C.mtn;
+const signTop=H-fh-u*5.5;
+const bookTop=signTop-u*4.6;
+const locTop=bookTop-u*8*bs;
+const pillTop=locTop-u*7.4*bs;
+const barTop=pillTop-u*12.5*bs;
+const hh=u*(C.host.nm*1.75);
+const hostTop=barTop-hh-u*2.5;
+// stack from top
+const logoTop=H*C.logoTop, logoH=u*C.logo;
+const titleTop=logoTop+logoH+u*C.gapT;
+const tagTop=titleTop+u*C.title*0.98;
+const tagBot=tagTop+u*C.tag*1.2;
+const faceY=(tagBot+hostTop)/2;
+const photoTop=faceY-W*1.5*0.33;
+C.photoH=1.5;C.photoTop=photoTop/H;C.titleTop=titleTop/H;C.tagTop=tagTop/H;C.host.y=hostTop/H;C.bar=barTop/H;C.pill=pillTop/H;C.loc=locTop/H;C.sign=signTop/H;C.book=bookTop/H;
+C.side.x=4.5;C.side.y=(tagBot+u*4)/H;C.shadeTop=(hostTop-u*14)/H;
+let s=5;const r=()=>(s=s*16807%2147483647)/2147483647;
+let stars='';for(let i=0;i<120;i++)stars+=`<circle cx="${r()*W}" cy="${r()*H*.3}" r="${(r()*1.4+.4)}" fill="#fff" opacity="${(r()*.6+.2).toFixed(2)}"/>`;
+const mx=W*.62,my=H*C.logoTop+u*8,mr=u*4.2;
+const moon=`<defs><radialGradient id="mg"><stop offset="0" stop-color="#e8f4ff" stop-opacity=".5"/><stop offset="1" stop-color="#e8f4ff" stop-opacity="0"/></radialGradient><radialGradient id="mf" cx=".4" cy=".4"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfd8e6"/></radialGradient></defs>
+<circle cx="${W*.14}" cy="${H*C.logoTop+u*9}" r="${mr*3}" fill="url(#mg)"/><circle cx="${W*.14}" cy="${H*C.logoTop+u*9}" r="${mr}" fill="url(#mf)"/>`;
+// distant snowy range behind title
+const yb=H*C.tagTop+u*6,rh=u*18;
+const range=`<path d="M0 ${yb} L0 ${yb-rh*.45} L${W*.1} ${yb-rh*.7} L${W*.18} ${yb-rh*.55} L${W*.3} ${yb-rh*.95} L${W*.4} ${yb-rh*.6} L${W*.52} ${yb-rh} L${W*.63} ${yb-rh*.62} L${W*.75} ${yb-rh*.85} L${W*.88} ${yb-rh*.55} L${W} ${yb-rh*.72} L${W} ${yb}Z" fill="#1c2d5c" opacity=".8"/>
+<path d="M${W*.3} ${yb-rh*.95} L${W*.335} ${yb-rh*.78} L${W*.31} ${yb-rh*.8} L${W*.29} ${yb-rh*.74} L${W*.265} ${yb-rh*.82}Z M${W*.52} ${yb-rh} L${W*.56} ${yb-rh*.8} L${W*.535} ${yb-rh*.83} L${W*.515} ${yb-rh*.76} L${W*.49} ${yb-rh*.85}Z M${W*.75} ${yb-rh*.85} L${W*.78} ${yb-rh*.7} L${W*.76} ${yb-rh*.72} L${W*.74} ${yb-rh*.67} L${W*.72} ${yb-rh*.74}Z" fill="#dfe9ff" opacity=".75"/>`;
+// line-art mountains footer
+const fy=H;let la=`<g fill="none" stroke="#ffffff" stroke-width="${u*.22}" stroke-linejoin="round" opacity=".9">
+<path d="M0 ${fy-fh*.35} L${W*.08} ${fy-fh*.55} L${W*.14} ${fy-fh*.45} L${W*.24} ${fy-fh*.8} L${W*.33} ${fy-fh*.5} L${W*.4} ${fy-fh*.62} L${W*.47} ${fy-fh*.42}"/>
+<path d="M${W*.55} ${fy-fh*.45} L${W*.63} ${fy-fh*.7} L${W*.7} ${fy-fh*.55} L${W*.8} ${fy-fh*.92} L${W*.9} ${fy-fh*.55} L${W} ${fy-fh*.7}"/>
+<path d="M${W*.22} ${fy-fh*.73} L${W*.235} ${fy-fh*.65} L${W*.25} ${fy-fh*.72}" /><path d="M${W*.78} ${fy-fh*.85} L${W*.795} ${fy-fh*.75} L${W*.81} ${fy-fh*.83}"/></g>`;
+for(let i=0;i<22;i++){const x=(i<11?i/10*W*.45:W*.55+(i-11)/10*W*.45)+(r()-.5)*u,h=fh*(.18+r()*.14),y=fy-fh*.12;la+=`<path d="M${x} ${y-h} L${x+h*.22} ${y} L${x-h*.22} ${y}Z" fill="#fff" opacity=".85"/>`}
+la+=`<path d="M0 ${fy-fh*.1} Q${W*.25} ${fy-fh*.16} ${W*.5} ${fy-fh*.1} T${W} ${fy-fh*.1}" stroke="#8fd3ff" stroke-width="${u*.2}" fill="none" opacity=".7"/>`;
+// brush swatch behind host
+const hw=u*62;
+let sw=`M0 ${hh*.18} `;for(let i=0;i<=20;i++)sw+=`L${hw*i/20} ${hh*.12+(r()-.5)*hh*.14} `;sw+=`L${hw} ${hh*.5} L${hw*1.03} ${hh*.62} `;for(let i=20;i>=0;i--)sw+=`L${hw*i/20} ${hh*.9+(r()-.5)*hh*.14} `;sw+='Z';
+const cal=(sz)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="#8fd3ff" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14" r=".6" fill="#8fd3ff"/><circle cx="12" cy="14" r=".6" fill="#8fd3ff"/><circle cx="16" cy="14" r=".6" fill="#8fd3ff"/><circle cx="8" cy="17.5" r=".6" fill="#8fd3ff"/><circle cx="12" cy="17.5" r=".6" fill="#8fd3ff"/></svg>`;
+const clk=(sz)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="#8fd3ff" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`;
+const pin=(sz)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="#8fd3ff"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>`;
+const mic=`<svg class="abs" style="left:${W/2+u*C.title*2.45}px;top:${H*C.titleTop-u*C.title*.25}px;width:${u*C.title*.55}px;height:${u*C.title}px;transform:rotate(12deg)" viewBox="0 0 40 72" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="10" y="2" width="20" height="26" rx="10"/><path d="M12 10h16M12 16h16M12 22h16M20 2v26" stroke-width="1.2"/><path d="M14 28 L17 52 H23 L26 28"/><path d="M20 52 C20 62 8 60 6 70"/><path d="M33 4 l5 -3 M35 12 h5 M33 20 l5 3"/></svg>`;
+p.innerHTML=`
+<svg class="abs" style="left:0;top:0" width="${W}" height="${H}">${stars}${moon}</svg>
+<img class="photo" src="../assets/harshit/h5.jpg" style="top:${H*C.photoTop}px;height:${W*C.photoH}px;object-position:50% 0%">
+<div class="shade" style="top:${H*C.shadeTop}px;background:linear-gradient(180deg,transparent 0%,rgba(5,10,25,.5) 25%,rgba(5,10,25,.88) 50%,#050a19 70%)"></div>
+<div class="shade" style="top:0;height:${H*.42}px;background:linear-gradient(180deg,rgba(7,13,36,.35),transparent)"></div>
+<svg class="abs" style="left:0;top:0" width="${W}" height="${H}">${la}</svg>
+<img class="logo" src="../brand/logo_master.png" style="top:${H*C.logoTop}px;width:${u*C.logo}px">
+<div class="list" style="left:${u*C.list.x}px;top:${H*C.list.y}px;font-size:${u*C.list.s}px">MUSIC<br>POETRY<br>STORIES<br>PEOPLE<br>GOOD VIBES</div>
+<div class="title" style="top:${H*C.titleTop}px;font-size:${u*C.title}px"><b>OPEN MIC</b></div>${mic}
+<div class="tag" style="top:${H*C.tagTop}px;font-size:${u*C.tag}px">Music<i>•</i>Poetry<i>•</i>Stories<i>•</i>More</div>
+<div class="side" style="left:${u*C.side.x}px;top:${H*C.side.y}px;font-size:${u*C.side.s}px">Your Voice<br>Your Story<br><span>Your Stage ♡</span></div>
+<svg class="swash" style="left:${u*(C.host.x-3)}px;top:${H*C.host.y}px" width="${hw*1.05}" height="${hh}"><path d="${sw}" fill="#1f5f8f" opacity=".9"/><path d="${sw}" fill="none" stroke="#8fd3ff" stroke-width="2" opacity=".5"/></svg>
+<div class="host" style="left:${u*C.host.x}px;top:${H*C.host.y+hh*.16}px"><div class="by" style="font-size:${u*C.host.by}px">Hosted by</div><div class="nm" style="font-size:${u*C.host.nm}px">Harshit Dobriyal</div></div>
+<div class="bar" style="top:${H*C.bar}px;gap:${u*4*bs}px">
+ <div class="cell" style="gap:${u*2.2*bs}px">${cal(u*8*bs)}<div><div class="t1" style="font-size:${u*3.4*bs}px">Thursday</div><div class="t2" style="font-size:${u*4.6*bs}px">03 December</div></div></div>
+ <div class="div" style="width:2px;height:${u*10*bs}px"></div>
+ <div class="cell" style="gap:${u*2.2*bs}px">${clk(u*8*bs)}<div><div class="t2" style="font-size:${u*4.6*bs}px">05:30 PM</div><div class="t1" style="font-size:${u*3.4*bs}px">Onwards</div></div></div>
+</div>
+<div class="pill" style="top:${H*C.pill}px;font-size:${u*2.9*bs}px;padding:${u*1.3*bs}px ${u*3.6*bs}px ${u*1*bs}px">Donation based · Open for all</div>
+<div class="loc" style="top:${H*C.loc}px;gap:${u*2}px;padding:${u*1.2*bs}px ${u*2}px;font-size:${u*2.6*bs}px">${pin(u*4.2*bs)}<b>The Himalayan Chapter</b><span style="opacity:.6">|</span><span>Upper Tapovan, Rishikesh</span></div>
+<div class="sign" style="top:${H*C.book}px;font-size:${u*2.4*bs}px;font-family:'Josefin Sans';font-style:normal;letter-spacing:.12em;color:#8fd3ff;font-weight:600">BOOKINGS: +91 83075 70870 · @THEHIMALAYANCHAPTER_TAPOVAN</div>
+<div class="sign" style="top:${H*C.sign}px;font-size:${u*3.2}px">More Than a Place. A Chapter.</div>`;
+}
+</script></body></html>

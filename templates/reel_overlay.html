@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html,body{background:transparent}
+#o{position:relative;width:1080px;height:1920px;overflow:hidden}
+.g{position:absolute;left:0;right:0;bottom:0;height:1000px;background:linear-gradient(180deg,transparent,rgba(10,8,30,.55) 45%,rgba(10,8,30,.75))}
+.gt{position:absolute;left:0;right:0;top:0;height:420px;background:linear-gradient(180deg,rgba(10,8,30,.5),transparent)}
+.c{position:absolute;left:0;right:0;text-align:center}
+.brush{font-family:'Permanent Marker';color:#fff;line-height:.92;text-shadow:0 6px 0 rgba(36,64,196,.9),0 10px 30px rgba(0,0,0,.6)}
+.trk{font-family:'Josefin Sans';font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.hand{font-family:'Caveat';font-weight:700;color:#fff;text-shadow:0 3px 12px rgba(0,0,0,.8)}
+.cond{font-family:'Barlow Condensed';font-weight:800;text-transform:uppercase}
+.strip{display:inline-block;background:#e8d2a6;color:#1b2150;padding:8px 34px 4px;transform:rotate(-2deg);box-shadow:0 8px 20px rgba(0,0,0,.4);clip-path:polygon(0 8%,3% 0,20% 6%,40% 0,62% 5%,80% 0,100% 6%,98% 50%,100% 94%,78% 100%,55% 95%,30% 100%,8% 94%,0 100%,2% 50%)}
+.blue{display:inline-block;background:#2440c4;color:#fff;padding:10px 36px 6px;transform:rotate(1.5deg);clip-path:polygon(0 6%,10% 0,35% 5%,60% 0,90% 6%,100% 0,98% 50%,100% 100%,70% 94%,45% 100%,15% 95%,0 100%,2% 50%)}
+.logo{position:absolute;left:40px;top:110px;width:170px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
+</style></head><body><div id="o"></div>
+<script>
+const s=new URLSearchParams(location.search).get('s');const o=document.getElementById('o');
+const L='<img class="logo" src="../brand/logo_master.png">';
+const S={
+s1:`<div class="gt"></div><div class="g"></div><img src="../brand/logo_master.png" style="position:absolute;left:370px;top:150px;width:340px;filter:drop-shadow(0 8px 20px rgba(0,0,0,.6))">
+ <div class="c trk" style="top:1120px;font-size:30px">The Himalayan Chapter presents</div>
+ <div class="c brush" style="top:1180px;font-size:230px;transform:rotate(-4deg)">OPEN MIC</div><div class="c trk" style="top:1650px;font-size:46px;letter-spacing:.16em">&amp; Community Games</div>`,
+s2:`${L}<div class="g"></div><div class="c brush" style="top:1150px;font-size:120px;line-height:1.05;transform:rotate(-3deg)">Music<br><span style="color:#cfe0ff">Poetry</span><br>Games</div>`,
+s3:`${L}<div class="g"></div><div class="c trk" style="top:1230px;font-size:34px">Hosted by</div><div class="c" style="top:1290px"><span class="strip cond" style="font-size:110px;font-style:italic">Harshit Dobriyal</span></div>`,
+s4:`${L}<div class="g"></div><div class="c brush" style="top:1150px;font-size:170px;transform:rotate(-3deg)">Tonight</div><div class="c" style="top:1360px"><span class="blue cond" style="font-size:72px">03 Dec · 6 PM onwards</span></div>`,
+s5:`${L}<div class="g"></div><div class="c hand" style="top:1180px;font-size:118px;line-height:1;transform:rotate(-4deg)">Your Voice.<br>Your Story.<br><span style="color:#cfe0ff">Your Stage.</span></div>`,
+s6:`${L}<div class="g"></div><div class="c brush" style="top:1250px;font-size:130px;transform:rotate(-3deg)">All voices<br>welcome</div>`,
+s7:`${L}<div class="g"></div><div class="c" style="top:1240px"><span class="blue cond" style="font-size:96px">Donation based</span></div><div class="c hand" style="top:1390px;font-size:62px;line-height:1.1;padding:0 60px">A complimentary drink for artists<br>joining with their instruments</div>`,
+};
+o.innerHTML=S[s];
+</script></body></html>

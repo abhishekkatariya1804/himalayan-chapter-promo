@@ -1,0 +1,151 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Open Mic Collage</title>
+<link rel="stylesheet" href="../fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000}
+#p{position:relative;overflow:hidden;background:#efe3c9}
+.a{position:absolute}
+.c{left:0;right:0;text-align:center}
+.brush{font-family:'Permanent Marker',cursive;line-height:.9;white-space:nowrap}
+.hand{font-family:'Caveat',cursive;font-weight:700}
+.cond{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase}
+.track{font-family:'Josefin Sans',sans-serif;font-weight:600;letter-spacing:.34em;text-transform:uppercase}
+.rule{display:flex;align-items:center;justify-content:center;gap:.8em}
+.rule:before,.rule:after{content:"";height:2px;width:3.2em;background:currentColor}
+</style></head><body>
+<div id="p"></div>
+<script>
+{
+const q=new URLSearchParams(location.search);
+const W=1080,H=+q.get('h')||1440;
+const ky=H/1440, fs=H<1440?H/1440:Math.min(1.08,H/1440);
+const Y=v=>v*ky, S=v=>v*fs;
+const p=document.getElementById('p');p.style.width=W+'px';p.style.height=H+'px';
+let sd=21;const r=()=>(sd=sd*16807%2147483647)/2147483647;
+const PURPLE='#4b2c86',PURPLE2='#6a4fc0',DEEP='#2c1a52',BLUE='#2440c4',BLUE2='#4f6fe0',NAVY='#1b2150',LAV='#a79ad8',KRAFT='#e8d2a6',PAPER='#f6eedd';
+
+// jagged torn polygon around a rect
+function torn(x,y,w,h,j=10,n=null){const pts=[];const per=2*(w+h);const N=n||Math.max(24,Math.round(per/18));
+ for(let i=0;i<N;i++){const t=i/N*per;let px,py;
+  if(t<w){px=x+t;py=y}else if(t<w+h){px=x+w;py=y+(t-w)}else if(t<2*w+h){px=x+w-(t-w-h);py=y+h}else{px=x;py=y+h-(t-2*w-h)}
+  px+=(r()-.5)*j*2;py+=(r()-.5)*j*2;pts.push(px.toFixed(1)+','+py.toFixed(1))}
+ return 'M'+pts.join(' L')+'Z'}
+// irregular blob (watercolor wash) from points
+function blob(cx,cy,rx,ry,j=.18,N=26){let d='';for(let i=0;i<N;i++){const a=i/N*Math.PI*2,k=1+(r()-.5)*j*2;d+=(i?'L':'M')+(cx+Math.cos(a)*rx*k).toFixed(1)+','+(cy+Math.sin(a)*ry*k).toFixed(1)}return d+'Z'}
+function wash(d,c1,c2,op=1){return `<g filter="url(#rough)" opacity="${op}"><path d="${d}" fill="${c1}"/><path d="${d}" fill="${c2}" filter="url(#mottle)"/></g>`}
+function paperPiece(d,fill,edge='#fbf6ea'){return `<g filter="url(#shadow)"><path d="${d}" fill="${edge}" transform="translate(0,0) scale(1)"/><path d="${d}" fill="${fill}" transform="translate(3,3)"/></g>`}
+
+// ---------- defs ----------
+const defs=`<defs>
+<filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="16"/></filter>
+<filter id="mottle"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="4" seed="9"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 2.2 -0.9"/><feComposite in="SourceGraphic" operator="in"/></filter>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0 0.12  0 0 0 0.9 -0.35"/></filter>
+<filter id="stain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.004" numOctaves="3" seed="12"/><feColorMatrix type="matrix" values="0 0 0 0 0.55  0 0 0 0 0.4  0 0 0 0 0.2  0 0 0 0.9 -0.35"/></filter>
+<filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="2" dy="5" stdDeviation="5" flood-color="#2a1a10" flood-opacity=".28"/></filter>
+<filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+<filter id="dry"><feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="8" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.7" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+<clipPath id="photoclip"><path id="pc" d=""/></clipPath>
+</defs>`;
+
+// ---------- art ----------
+let art='';
+// paper grain + stains
+art+=`<rect width="${W}" height="${H}" fill="${'#efe3c9'}"/><rect width="${W}" height="${H}" filter="url(#stain)" opacity=".5"/>`;
+// left watercolor column behind guitar
+art+=wash(torn(-40,Y(150),330,Y(560),26),PURPLE,DEEP,.95);
+art+=wash(torn(-30,Y(560),300,Y(420),26),BLUE2,BLUE,.9);
+art+=wash(blob(120,Y(520),170,Y(200)),LAV,PURPLE2,.75);
+// top-right sky patch + moon
+art+=wash(torn(W-300,-40,360,Y(470),28),BLUE,NAVY,.95);
+art+=wash(blob(W-150,Y(200),190,Y(150)),BLUE2,'#2b3a9a',.7);
+art+=`<g filter="url(#rough)"><circle cx="${W-150}" cy="${Y(225)}" r="92" fill="#e9d9b6"/><circle cx="${W-150}" cy="${Y(225)}" r="92" fill="#b89f73" filter="url(#mottle)" opacity=".8"/></g>`;
+// birds
+for(const [bx,by,bs] of [[W-330,Y(205),1],[W-280,Y(245),.8],[W-360,Y(270),.7],[W-250,Y(290),.6]])art+=`<path d="M${bx-16*bs} ${by} q${8*bs} ${-9*bs} ${16*bs} 0 q${8*bs} ${-9*bs} ${16*bs} 0" stroke="${NAVY}" stroke-width="${3.2*bs}" fill="none" stroke-linecap="round"/>`;
+// right kraft paper + script scraps
+art+=paperPiece(torn(W-150,Y(560),190,Y(380),12),KRAFT);
+for(let i=0;i<9;i++)art+=`<path d="M${W-130} ${Y(600)+i*Y(32)} q40 -6 80 0 t80 0" stroke="#8a6a3f" stroke-width="2" fill="none" opacity=".35" filter="url(#wobble)"/>`;
+art+=wash(torn(W-120,Y(900),170,Y(300),20),PURPLE2,PURPLE,.85);
+// wildflowers (right)
+const flower=(x,y,h,k)=>{let s=`<path d="M${x} ${y} C${x-10*k} ${y-h*.4} ${x+8*k} ${y-h*.7} ${x} ${y-h}" stroke="${NAVY}" stroke-width="${2.4*k}" fill="none"/>`;
+ for(let i=0;i<7;i++){const a=-Math.PI/2+(i-3)*.32,l=26*k;const ex=x+Math.cos(a)*l,ey=y-h+Math.sin(a)*l*.7;s+=`<path d="M${x} ${y-h} L${ex} ${ey}" stroke="${NAVY}" stroke-width="${1.4*k}"/><circle cx="${ex}" cy="${ey}" r="${4.5*k}" fill="${NAVY}"/>`}
+ for(let i=0;i<3;i++){const ly=y-h*(.25+i*.2),d=i%2?1:-1;s+=`<path d="M${x} ${ly} q${d*22*k} ${-8*k} ${d*34*k} ${-22*k}" stroke="${NAVY}" stroke-width="${1.6*k}" fill="none"/>`}return s};
+art+=flower(W-60,Y(1180),Y(420),1)+flower(W-20,Y(1150),Y(300),.8)+flower(W-105,Y(1160),Y(250),.7);
+// prayer flags
+{const x0=-10,y0=Y(40),x1=330,y1=Y(150);const cols=['#e9f0ff',BLUE2,PURPLE2,'#e9f0ff',LAV,BLUE];art+=`<path d="M${x0} ${y0} Q${(x0+x1)/2} ${y1+Y(10)} ${x1} ${y1-Y(60)}" stroke="#3a2a20" stroke-width="2.2" fill="none"/>`;
+ for(let i=0;i<6;i++){const t=(i+.5)/6,x=(1-t)**2*x0+2*(1-t)*t*(x0+x1)/2+t*t*x1,y=(1-t)**2*y0+2*(1-t)*t*(y1+Y(10))+t*t*(y1-Y(60));
+  art+=`<g transform="translate(${x},${y}) rotate(${-6+i*3})"><g filter="url(#rough)"><rect x="-22" y="0" width="44" height="58" fill="${cols[i]}"/><rect x="-22" y="0" width="44" height="58" fill="${NAVY}" filter="url(#mottle)" opacity=".35"/></g></g>`}}
+// bottom watercolor mountains
+const mb=H;const ridge=(pts,c1,c2,op)=>wash(`M-30 ${mb+20} `+pts.map(([x,y])=>`L${x*W} ${mb-Y(y)}`).join(' ')+` L${W+30} ${mb+20}Z`,c1,c2,op);
+art+=ridge([[0,330],[.1,360],[.2,320],[.3,380],[.42,330],[.55,370],[.68,320],[.8,360],[.92,320],[1,345]],'#c9c4e8',LAV,.8);
+art+=ridge([[0,250],[.12,285],[.25,240],[.38,290],[.5,245],[.62,280],[.75,235],[.88,275],[1,250]],'#8e9fe0','#5a6fcf',.75);
+// pines bottom-left
+for(let i=0;i<9;i++){const x=10+i*34+(r()-.5)*10,h=Y(90)+r()*Y(110),b=Y(1400)+r()*Y(40);let d=`M${x} ${b-h}`;for(let k=1;k<=6;k++){const yy=b-h+h*k/6,w=h*.07*k;d+=` L${x+w} ${yy} L${x+w*.45} ${yy}`}for(let k=6;k>=1;k--){const yy=b-h+h*k/6,w=h*.07*k;d+=` L${x-w*.45} ${yy} L${x-w} ${yy}`}art+=`<path d="${d}Z" fill="${NAVY}" opacity=".88" filter="url(#wobble)"/>`}
+// guitar sketch (left), drawn in local coords then rotated
+{const g=[];const st=`stroke="#efe6ff" fill="none" stroke-linecap="round" stroke-linejoin="round"`;
+ g.push(`<path d="M0 0 C-95 0 -120 70 -95 120 C-80 150 -110 175 -110 225 C-110 320 -40 350 0 350 C40 350 110 320 110 225 C110 175 80 150 95 120 C120 70 95 0 0 0Z" ${st} stroke-width="5"/>`);
+ g.push(`<path d="M3 4 C-90 6 -114 72 -90 120 C-76 152 -104 176 -104 226 C-104 314 -38 344 2 344" ${st} stroke-width="2" opacity=".6"/>`);
+ g.push(`<circle cx="0" cy="150" r="38" ${st} stroke-width="5"/><circle cx="0" cy="150" r="46" ${st} stroke-width="2"/>`);
+ g.push(`<rect x="-40" y="262" width="80" height="16" rx="4" ${st} stroke-width="4"/>`);
+ g.push(`<path d="M-18 -10 L-18 -330 L18 -330 L18 -10" ${st} stroke-width="5"/>`);
+ for(let i=0;i<12;i++)g.push(`<path d="M-18 ${-30-i*25} L18 ${-30-i*25}" ${st} stroke-width="2.5"/>`);
+ for(let i=0;i<6;i++){const x=-12+i*4.8;g.push(`<path d="M${x} -330 L${x*1.4} 270" ${st} stroke-width="1.3" opacity=".9"/>`)}
+ g.push(`<path d="M-20 -330 L-26 -420 L26 -420 L20 -330Z" ${st} stroke-width="5"/>`);
+ for(let i=0;i<3;i++)g.push(`<circle cx="-34" cy="${-350-i*24}" r="6" ${st} stroke-width="3"/><circle cx="34" cy="${-350-i*24}" r="6" ${st} stroke-width="3"/>`);
+ // hatching on body
+ for(let i=0;i<22;i++){const yy=10+i*15;g.push(`<path d="M${-100+ (i%3)*4} ${yy+40} l${30} ${-30}" ${st} stroke-width="1.4" opacity=".45"/>`)}
+ art+=`<g transform="translate(150,${Y(760)}) rotate(-22) scale(${Math.min(1,ky*.88)})" filter="url(#wobble)">${g.join('')}</g>`;}
+// paper grain on top
+art+=`<rect width="${W}" height="${H}" filter="url(#grain)" opacity=".55"/>`;
+
+// ---------- photo collage piece (Harshit) ----------
+const ph={x:738,y:Y(455),w:S(275),h:S(335),rot:4};
+const phPath=torn(0,0,ph.w,ph.h,9,56);
+const photo=`<g transform="translate(${ph.x},${ph.y}) rotate(${ph.rot})">
+ <g filter="url(#shadow)"><path d="${torn(-14,-14,ph.w+28,ph.h+28,8,60)}" fill="${PAPER}"/></g>
+ <clipPath id="pcl"><path d="${phPath}"/></clipPath>
+ <image href="../assets/harshit/h5.jpg" x="-40" y="-10" width="${ph.w+80}" height="${(ph.w+80)*1.5}" preserveAspectRatio="xMidYMin slice" clip-path="url(#pcl)" style="filter:saturate(1.05) contrast(1.05)"/>
+ <path d="M-30 ${-24} l70 0 l-4 26 l-70 0Z" fill="#d9c79e" opacity=".85" transform="rotate(-18)"/>
+ <path d="M${ph.w-40} ${ph.h-8} l70 0 l-4 26 l-70 0Z" fill="#d9c79e" opacity=".85" transform="rotate(-14 ${ph.w} ${ph.h})"/>
+</g>`;
+
+// ---------- text layer ----------
+const nameStrip=torn(0,0,660,S(96),7,44);
+const blueBand=torn(0,0,820,S(108),12,40);
+const purpleBand=torn(0,0,1000,S(128),14,46);
+const T=[];
+T.push(`<img class="a" src="../brand/logo_master.png" style="left:${W/2-S(105)}px;top:${Y(24)}px;width:${S(210)}px;filter:drop-shadow(0 6px 10px rgba(60,40,20,.35))">`);
+T.push(`<div class="a c rule" style="top:${Y(24)+S(222)}px;color:${DEEP};font-family:'Cormorant Garamond';font-weight:700;font-style:italic;font-size:${S(29)}px">More Than a Place. A Chapter.</div>`);
+const oy=Y(290);
+T.push(`<div class="a brush" style="left:${W/2-S(300)}px;top:${oy}px;font-size:${S(190)}px;color:${DEEP};transform:rotate(-4deg);text-shadow:2px 3px 0 rgba(255,255,255,.35)">OPEN</div>`);
+T.push(`<div class="a brush" style="left:${W/2-S(250)}px;top:${oy+S(165)}px;font-size:${S(175)}px;color:${BLUE};transform:rotate(-6deg)">MIC</div>`);
+T.push(`<svg class="a" style="left:${W/2-S(370)}px;top:${oy+S(200)}px" width="${S(70)}" height="${S(90)}" viewBox="0 0 70 90"><path d="M60 30 L12 10 M62 50 L8 48 M58 70 L16 84" stroke="${BLUE}" stroke-width="7" stroke-linecap="round"/></svg>`);
+const ty=Y(640);
+T.push(`<div class="a hand" style="left:${W/2-S(290)}px;top:${ty}px;width:${S(480)}px;font-size:${S(38)}px;line-height:1.05;color:${DEEP};transform:rotate(-3deg)">A Space for Music, Poetry,<br>Stories &amp; Unfiltered Expression.</div>`);
+T.push(`<svg class="a" style="left:${W/2-S(60)}px;top:${ty+S(80)}px" width="260" height="22"><path d="M4 14 C60 4 140 2 250 8" stroke="${BLUE}" stroke-width="5" fill="none" stroke-linecap="round" filter="url(#wobble)"/></svg>`);
+const fy=Y(805);
+T.push(`<div class="a c track rule" style="top:${fy}px;font-size:${S(22)}px;color:${DEEP}">Hosted by</div>`);
+T.push(`<svg class="a" style="left:${W/2-330}px;top:${fy+S(40)}px;overflow:visible" width="660" height="${S(96)}">${wash(torn(30,S(58),600,S(44),10),BLUE2,BLUE,.85)}<g filter="url(#shadow)"><path d="${nameStrip}" fill="${KRAFT}"/></g></svg>`);
+T.push(`<div class="a c cond" style="top:${fy+S(44)}px;font-size:${S(76)}px;font-style:italic;color:${NAVY};letter-spacing:.01em">Harshit Dobriyal</div>`);
+const dy=Y(960);
+T.push(`<div class="a" style="left:0;right:0;top:${dy}px;display:flex;justify-content:center;align-items:center;gap:${S(46)}px;color:${NAVY}">
+ <div style="text-align:center"><div class="track" style="font-size:${S(22)}px">Thursday</div><div class="cond" style="font-size:${S(62)}px;font-weight:700;line-height:1">03 Dec 2026</div></div>
+ <div style="width:3px;height:${S(100)}px;background:${NAVY};opacity:.7"></div>
+ <div style="text-align:center"><div class="track" style="font-size:${S(22)}px">Starting</div><div class="cond" style="font-size:${S(62)}px;font-weight:700;line-height:1">05:30 PM</div><div class="track" style="font-size:${S(19)}px">Onwards</div></div></div>`);
+const by=Y(1078);
+T.push(`<svg class="a" style="left:${W/2-410}px;top:${by}px;overflow:visible" width="820" height="${S(120)}">${wash(blueBand,BLUE,NAVY,.97)}</svg>`);
+T.push(`<div class="a" style="left:0;right:0;top:${by}px;height:${S(108)}px;display:flex;align-items:center;justify-content:center;gap:${S(30)}px;color:#fff">
+ <div style="text-align:right"><div class="cond" style="font-size:${S(58)}px;line-height:.95">Donation based</div><div class="track" style="font-size:${S(17)}px;letter-spacing:.28em">Pay what you feel</div></div>
+ <div style="width:3px;height:${S(80)}px;background:#fff;opacity:.8"></div>
+ <div style="text-align:center"><div class="cond" style="font-size:${S(34)}px;background:${KRAFT};color:${NAVY};padding:2px 14px;transform:rotate(-2deg);display:inline-block">All voices</div><div class="cond" style="font-size:${S(30)}px;margin-top:4px">welcome</div></div></div>`);
+const py=Y(1202);
+T.push(`<svg class="a" style="left:40px;top:${py}px;overflow:visible" width="1000" height="${S(128)}">${wash(purpleBand,PURPLE,DEEP,.97)}</svg>`);
+T.push(`<div class="a" style="left:40px;width:1000px;top:${py}px;height:${S(128)}px;display:flex;align-items:center;justify-content:center;gap:${S(34)}px;color:#f4ecd8">
+ <svg width="${S(70)}" height="${S(70)}" viewBox="0 0 24 24" fill="none" stroke="#f4ecd8" stroke-width="1.4" stroke-linecap="round"><rect x="8.5" y="2" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg>
+ <div style="text-align:center"><div class="cond" style="font-size:${S(34)}px;line-height:1.05;white-space:nowrap">Balaknath Road, Upper Tapovan</div><div class="track" style="font-size:${S(19)}px;margin-top:6px">Rishikesh</div></div>
+ <div style="width:3px;height:${S(90)}px;background:#f4ecd8;opacity:.6"></div>
+ <div style="text-align:center"><div class="track" style="font-size:${S(18)}px">Bookings</div><div class="cond" style="font-size:${S(36)}px;line-height:1.1;white-space:nowrap">+91 83075 70870</div><div class="track" style="font-size:${S(14)}px;letter-spacing:.14em">@thehimalayanchapter_tapovan</div></div></div>`);
+p.innerHTML=`<svg class="a" style="left:0;top:0" width="${W}" height="${H}">${defs}${art}${photo}</svg>${T.join('')}`;
+window.__layout={oy,ty,fy,dy,by,py,end:py+S(128)};
+}
+</script></body></html>
