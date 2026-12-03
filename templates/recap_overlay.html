@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css">
+<!-- Transparent text overlays for an event RECAP reel (1080x1920). Render with: node scripts/render_overlays.js recap
+     Edit the text in S below for each event. Warm gold/cream palette for fire-lit footage. -->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html,body{background:transparent}
+#o{position:relative;width:1080px;height:1920px;overflow:hidden}
+.gt{position:absolute;left:0;right:0;top:0;height:640px;background:linear-gradient(180deg,rgba(18,10,4,.72),rgba(18,10,4,.35) 60%,transparent)}
+.gb{position:absolute;left:0;right:0;bottom:0;height:1050px;background:linear-gradient(0deg,rgba(18,10,4,.88),rgba(18,10,4,.6) 55%,transparent)}
+.c{position:absolute;left:0;right:0;text-align:center;padding:0 60px}
+.brush{font-family:'Kaushan Script';color:#F7F3E9;line-height:1.05;text-shadow:0 4px 0 rgba(164,79,53,.85),0 10px 30px rgba(0,0,0,.7)}
+.trk{font-family:'Josefin Sans';font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#F2C94C;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.serif{font-family:'Cormorant Garamond';font-weight:600;font-style:italic;color:#F7F3E9;text-shadow:0 3px 16px rgba(0,0,0,.9)}
+.gold{color:#F2C94C}
+.rule{display:block;width:160px;height:3px;margin:26px auto;background:#F2C94C;opacity:.85}
+</style></head><body><div id="o"></div>
+<script>
+const s=new URLSearchParams(location.search).get('s');const o=document.getElementById('o');
+const S={
+r1:`<div class="gb"></div>
+ <div class="c trk" style="top:1240px;font-size:28px;letter-spacing:.22em">The Himalayan Chapter · 3 Dec</div>
+ <div class="c brush" style="top:1300px;font-size:178px;transform:rotate(-3deg)">Open Mic</div>
+ <div class="c serif" style="top:1560px;font-size:66px">a night by the fire</div>`,
+r2:`<div class="gt"></div><div class="c brush" style="top:150px;font-size:120px;transform:rotate(-3deg)">Six strings…</div>`,
+r3:`<div class="gt"></div><div class="c brush" style="top:150px;font-size:120px;transform:rotate(-3deg)">a bamboo <span class="gold">flute…</span></div>`,
+r4:`<div class="gt"></div><div class="c brush" style="top:150px;font-size:120px;transform:rotate(-3deg)">& a crackling <span class="gold">fire.</span></div>`,
+r5:`<div class="gt"></div><div class="c serif" style="top:120px;font-size:92px;line-height:1.05">Your voice. Your story.<br><span class="gold">Your stage.</span></div>`,
+r6:`<div class="gt"></div><div class="c trk" style="top:150px;font-size:32px">Thank you</div><div class="c serif" style="top:210px;font-size:80px;line-height:1.1">to everyone who came,<br>sang &amp; played</div>`,
+r7:`<div class="gb" style="height:1250px"></div>
+ <img src="../brand/logo_master.png" style="position:absolute;left:50%;top:930px;width:300px;margin-left:-150px;filter:drop-shadow(0 8px 24px rgba(0,0,0,.7))">
+ <div class="c brush" style="top:1250px;font-size:96px;line-height:1.05;transform:rotate(-2deg)">See you at<br><span class="gold">the next one</span></div>
+ <div class="c trk" style="top:1505px;font-size:28px">More Than a Place. A Chapter.</div>
+ <div class="c" style="top:1590px;font-family:'Josefin Sans';font-weight:600;font-size:36px;color:#F7F3E9;line-height:1.6;text-shadow:0 2px 10px rgba(0,0,0,.9)">@thehimalayanchapter_tapovan<br>nostalgiaco.in · +91 83075 70870</div>`,
+};
+o.innerHTML=S[s]||'';
+</script></body></html>
