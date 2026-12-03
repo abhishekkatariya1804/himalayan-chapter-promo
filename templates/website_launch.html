@@ -95,55 +95,56 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream)}
 </div>
 </div>
 <script>
-const DURATION=27;
+const DURATION=44;
 const $=id=>document.getElementById(id);
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const lin=(t,a,b)=>cl((t-a)/(b-a));
 const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 const K=612/1170; // screenshot px -> screen px
-function fadeUp(el,t,a,d=.6,dist=40){const p=eo(lin(t,a,a+d));el.style.opacity=p;el.style.transform=`translateY(${(1-p)*dist}px)`}
+function fadeUp(el,t,a,d=.9,dist=40){const p=eo(lin(t,a,a+d));el.style.opacity=p;el.style.transform=`translateY(${(1-p)*dist}px)`}
+// Timeline (s): hook 0-4.8 | logo+URL 4.6-10 | phone tour 10-38 | end card 38.2-44
 // phone tour: [start,end,page,scrollFrom,scrollTo (screenshot px),kicker,headline html,chip]
 const TOUR=[
- [6.0,10.0,'home',0,2500,'nostalgiaco.in','<span class="g">One taste.</span><br><span class="r">A thousand memories.</span>',''],
- [10.0,12.6,'menu',0,2900,'The menu','<span class="g">Find an old favourite.</span><br><span class="r">Meet a new one.</span>','Full menu with prices'],
- [12.6,15.2,'events',0,1700,'Event nights','<span class="g">Open mics, live music</span><br><span class="r">&amp; rooftop nights.</span>','What’s on, all in one place'],
- [15.2,17.8,'stay',700,3150,'Stay with us','<span class="g">A chapter</span><br><span class="r">upstairs.</span>','Rooms from ₹2,500 / night'],
- [17.8,20.4,'retreats',0,1500,'Weekend retreats','<span class="g">Find your Rajas.</span><br><span class="r">Feel more alive.</span>','3 days · 2 nights · every weekend'],
- [20.4,23.0,'visit',0,1750,'Plan your visit','<span class="g">Your next table</span><br><span class="r">is in Tapovan.</span>','Reserve in one tap on WhatsApp'],
+ [10.0,15.5,'home',0,2500,'nostalgiaco.in','<span class="g">One taste.</span><br><span class="r">A thousand memories.</span>',''],
+ [15.5,20.0,'menu',0,2900,'The menu','<span class="g">Find an old favourite.</span><br><span class="r">Meet a new one.</span>','Full menu with prices'],
+ [20.0,24.5,'events',0,1700,'Event nights','<span class="g">Open mics, live music</span><br><span class="r">&amp; rooftop nights.</span>','What’s on, all in one place'],
+ [24.5,29.0,'stay',700,3150,'Stay with us','<span class="g">A chapter</span><br><span class="r">upstairs.</span>','Rooms from ₹2,500 / night'],
+ [29.0,33.5,'retreats',0,1500,'Weekend retreats','<span class="g">Find your Rajas.</span><br><span class="r">Feel more alive.</span>','3 days · 2 nights · every weekend'],
+ [33.5,38.0,'visit',0,1750,'Plan your visit','<span class="g">Your next table</span><br><span class="r">is in Tapovan.</span>','Reserve in one tap on WhatsApp'],
 ];
+const TEND=38.0;
 let lastCap=-1;
 function render(t){
- // S1 hook 0-3.4
- const s1=$('s1');s1.style.opacity=1-lin(t,3.1,3.5);
- $('p1').style.transform=`scale(${1.04+t*.02}) translateY(${t*6}px)`;
- fadeUp($('s1k'),t,.2);fadeUp($('s1a'),t,.45,.7,60);fadeUp($('s1b'),t,.95,.7,60);
- // S2 logo + URL 3.4-6.2
- const s2=$('s2');s2.style.opacity=lin(t,3.3,3.6)*(1-lin(t,5.9,6.25));
- const lp=eo(lin(t,3.4,4.1));$('s2logo').style.transform=`scale(${.7+.3*lp}) rotate(${(1-lp)*-8}deg)`;$('s2logo').style.opacity=lp;
- fadeUp($('s2k'),t,3.8);fadeUp($('s2u'),t,4.0,.5,30);
- const url='nostalgiaco.in';const n=Math.round(cl((t-4.15)/1.0)*url.length);$('typed').textContent=url.slice(0,n);
- $('caret').style.opacity=(n<url.length||Math.floor(t*2.5)%2===0)?1:0;
- fadeUp($('s2l'),t,5.15,.6,50);
- // phone 6.0-23.3
- const ph=$('phone');const pin=eo(lin(t,5.9,6.8)),pout=eio(lin(t,23.0,23.6));
- ph.style.opacity=t<5.85||t>23.7?0:1;ph.style.transform=`translateY(${(1-pin)*900+pout*1100}px) rotate(${(1-pin)*6}deg)`;
+ // S1 hook
+ const s1=$('s1');s1.style.opacity=1-lin(t,4.4,4.9);
+ $('p1').style.transform=`scale(${1.04+t*.014}) translateY(${t*5}px)`;
+ fadeUp($('s1k'),t,.3);fadeUp($('s1a'),t,.8,1,60);fadeUp($('s1b'),t,1.6,1,60);
+ // S2 logo + URL
+ const s2=$('s2');s2.style.opacity=lin(t,4.6,5.0)*(1-lin(t,9.6,10.1));
+ const lp=eo(lin(t,4.8,5.8));$('s2logo').style.transform=`scale(${.7+.3*lp}) rotate(${(1-lp)*-8}deg)`;$('s2logo').style.opacity=lp;
+ fadeUp($('s2k'),t,5.5);fadeUp($('s2u'),t,5.9,.7,30);
+ const url='nostalgiaco.in';const n=Math.round(cl((t-6.2)/1.8)*url.length);$('typed').textContent=url.slice(0,n);
+ $('caret').style.opacity=(n<url.length||Math.floor(t*2)%2===0)?1:0;
+ fadeUp($('s2l'),t,8.2,.9,50);
+ // phone
+ const ph=$('phone');const pin=eo(lin(t,9.7,11.0)),pout=eio(lin(t,TEND-.2,TEND+.7));
+ ph.style.opacity=t<9.65||t>TEND+.8?0:1;ph.style.transform=`translateY(${(1-pin)*900+pout*1100}px) rotate(${(1-pin)*6}deg)`;
  const cap=$('cap');
- let cur=-1;TOUR.forEach((s,i)=>{if(t>=s[0]&&t<s[1])cur=i});if(t>=23)cur=TOUR.length-1;
+ let cur=-1;TOUR.forEach((s,i)=>{if(t>=s[0]&&t<s[1])cur=i});if(t>=TEND)cur=TOUR.length-1;
  for(const [i,s] of TOUR.entries()){const el=$('pg_'+s[2]);
-   if(t<s[0]-.4||t>s[1]+.5){el.style.display='none';continue}el.style.display='block';
-   // slide in from right over previous page
-   const sin=i===0?1:eio(lin(t,s[0]-.35,s[0]+.15));el.style.transform=`translateX(${(1-sin)*612}px)`;el.style.zIndex=i+1;
+   if(t<s[0]-.6||t>s[1]+.7){el.style.display='none';continue}el.style.display='block';
+   const sin=i===0?1:eio(lin(t,s[0]-.5,s[0]+.2));el.style.transform=`translateX(${(1-sin)*612}px)`;el.style.zIndex=i+1;
    el.style.boxShadow=sin<1?'-20px 0 40px rgba(0,0,0,.18)':'none';
-   const sp=eio(lin(t,s[0]+.25,s[1]-.15));el.firstChild.style.transform=`translateY(${-(s[3]+(s[4]-s[3])*sp)*K}px)`;}
+   const sp=eio(lin(t,s[0]+.6,s[1]-.3));el.firstChild.style.transform=`translateY(${-(s[3]+(s[4]-s[3])*sp)*K}px)`;}
  if(cur>=0){const s=TOUR[cur];if(cur!==lastCap){$('capk').textContent=s[5];$('caph').innerHTML=s[6];$('capc').innerHTML=s[7]?`<span class="chip">${s[7]}</span>`:'';lastCap=cur;}
-   const a=eo(lin(t,s[0]-.1,s[0]+.4)),b=cur===TOUR.length-1?lin(t,22.8,23.2):lin(t,s[1]-.3,s[1]);
+   const a=eo(lin(t,s[0]-.1,s[0]+.6)),b=cur===TOUR.length-1?lin(t,TEND-.4,TEND):lin(t,s[1]-.4,s[1]);
    cap.style.opacity=a*(1-b);cap.style.transform=`translateY(${(1-a)*30}px)`;}
  else cap.style.opacity=0;
- // S5 end 23.2-27
- const s5=$('s5');s5.style.opacity=lin(t,23.2,23.7);
- $('p5').style.transform=`scale(${1.08+(t-23)*.012})`;
- const l5=eo(lin(t,23.5,24.2));$('s5logo').style.opacity=l5;$('s5logo').style.transform=`scale(${.85+.15*l5})`;
- fadeUp($('s5k'),t,24.0);fadeUp($('s5u'),t,24.2,.6,30);fadeUp($('s5t'),t,24.6,.7,40);fadeUp($('s5f'),t,25.1);
+ // end card
+ const E=TEND+.2;const s5=$('s5');s5.style.opacity=lin(t,E,E+.6);
+ $('p5').style.transform=`scale(${1.08+cl(t-E,0,9)*.01})`;
+ const l5=eo(lin(t,E+.4,E+1.4));$('s5logo').style.opacity=l5;$('s5logo').style.transform=`scale(${.85+.15*l5})`;
+ fadeUp($('s5k'),t,E+1.1);fadeUp($('s5u'),t,E+1.5,.8,30);fadeUp($('s5t'),t,E+2.1,.9,40);fadeUp($('s5f'),t,E+2.8);
 }
 window.DURATION=DURATION;window.render=render;
 const q=new URLSearchParams(location.search);if(q.has('t'))render(+q.get('t'));

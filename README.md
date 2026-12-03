@@ -25,6 +25,7 @@ Posters, reels and brand assets for **The Himalayan Chapter**, a café by Nostal
 | `templates/openmic2.html` | **Full-bleed photo** night poster with brush title, like the 22 Oct and 13 Oct posters | `node scripts/render_openmic2.js` |
 | `templates/openmic.html` | Moonlit night scene with an arch photo frame | `node scripts/render_openmic.js` |
 | `templates/poster.html` | Green and gold monthly lineup and single-event posters, reading from `events.js` | `node scripts/render_posters.js` |
+| `templates/website_launch.html` | Website launch reel (real site in a phone mockup) | `node scripts/render_website_launch.js video`, music: `python3 scripts/make_music.py 44 out/launch/music.wav` |
 | `templates/reel_overlay.html` | Text overlays for reels (scenes s1–s7) | `node scripts/render_overlays.js` |
 
 Event text (title, date, time, host, photo) is currently written inside each template. Copy a template, edit the text, and render. Outputs go to `out/` (git-ignored); copy the finals into `events/<date>-<name>/`.
